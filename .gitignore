@@ -10,3 +10,6 @@ __pycache__/
 
 # Configurações de ambiente
 .env
+
+# Bancos locais
+*.db

@@ -71,11 +71,7 @@ FastAPI injeta dependências para conectar as camadas:
 
 - Python 3.12+
 - PostgreSQL local ativo em `localhost:5432`
-- Credenciais padrão definidas no código:
-  - usuário: `postgres`
-  - senha: `postgres`
-  - banco de administração: `postgres`
-  - banco da aplicação: `accounts`
+- Um usuário do PostgreSQL que possa criar o banco `accounts`
 
 ## Configuração
 
@@ -92,14 +88,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-3. Configure o arquivo `.env`.
-
-```env
-SECRET_KEY=sua_chave_secreta_aqui
-ACCESS_TOKEN_EXPIRE_MINUTES=30
-GEMINI_API_KEY=seu_token_aqui
-GEMINI_MODEL=gemini-2.5-flash
-```
+3. Copie `.env.example` para `.env` e preencha `DATABASE_PASSWORD` e `SECRET_KEY`. `GEMINI_API_KEY` só é necessária para o endpoint de IA.
 
 Para gerar a `SECRET_KEY`, use:
 

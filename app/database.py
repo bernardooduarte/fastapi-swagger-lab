@@ -1,20 +1,31 @@
-from sqlalchemy import text
+import os
+
+from dotenv import load_dotenv
+from sqlalchemy import URL, text
 from sqlmodel import SQLModel, Session, create_engine
 
-DATABASE_NAME = "accounts"
-DATABASE_USER = "postgres"
-DATABASE_PASSWORD = "postgres"
-DATABASE_HOST = "localhost"
-DATABASE_PORT = 5432
+load_dotenv()
 
-ADMIN_DATABASE_URL = (
-    f"postgresql+psycopg2://{DATABASE_USER}:{DATABASE_PASSWORD}@"
-    f"{DATABASE_HOST}:{DATABASE_PORT}/postgres"
-)
-DATABASE_URL = (
-    f"postgresql+psycopg2://{DATABASE_USER}:{DATABASE_PASSWORD}@"
-    f"{DATABASE_HOST}:{DATABASE_PORT}/{DATABASE_NAME}"
-)
+DATABASE_NAME = os.getenv("DATABASE_NAME", "accounts")
+
+
+def _database_url(database: str) -> URL:
+    password = os.getenv("DATABASE_PASSWORD")
+    if not password:
+        raise RuntimeError("Defina DATABASE_PASSWORD (veja .env.example)")
+
+    return URL.create(
+        "postgresql+psycopg2",
+        username=os.getenv("DATABASE_USER", "postgres"),
+        password=password,
+        host=os.getenv("DATABASE_HOST", "localhost"),
+        port=int(os.getenv("DATABASE_PORT", "5432")),
+        database=database,
+    )
+
+
+ADMIN_DATABASE_URL = _database_url("postgres")
+DATABASE_URL = _database_url(DATABASE_NAME)
 
 
 def _ensure_database_exists() -> None:
