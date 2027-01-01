@@ -188,7 +188,7 @@ Além do stack FastAPI, esta API depende diretamente de:
 - `psycopg2-binary`
 - `google-genai`
 - `passlib[bcrypt]`
-- `python-jose[cryptography]`
+- `PyJWT`
 
 As versões estão fixadas em `requirements/base.txt`.
 
